@@ -1,0 +1,11 @@
+Title,AssetID,Category,Brand,Model,SerialNumber,Status,CurrentLocation,Department,AssignedToName,AssignedToEmail,PurchaseDate,WarrantyExpiry,PurchaseCost,Notes
+Dell Laptop 001,AST-2024-001,Laptop,Dell,Latitude 5530,SN123456789,Available,IT Storage Room,IT,,,2024-01-15,2027-01-15,1200.00,Standard issue laptop
+HP Desktop 001,AST-2024-002,Desktop,HP,EliteDesk 800,SN987654321,Available,Office A - Desk 5,Finance,,,2023-06-01,2026-06-01,950.00,Finance team desktop
+Apple iPhone 001,AST-2024-003,Phone,Apple,iPhone 14,IMEI001234567,Checked Out,Field,Sales,Jane Smith,jane.smith@company.com,2024-02-10,2026-02-10,800.00,Allocated to sales team
+Samsung Monitor 001,AST-2024-004,Monitor,Samsung,27" 4K,MON-S-001,Available,IT Storage Room,IT,,,2022-11-20,2025-11-20,450.00,
+Canon Printer 001,AST-2024-005,Printer,Canon,PIXMA iX6850,PRN-001,Available,Office B - Print Area,HR,,,2021-03-05,2024-03-05,320.00,Needs ink replacement
+Microsoft Surface,AST-2024-006,Tablet,Microsoft,Surface Pro 9,SRF-0001,Checked Out,Executive Floor,Executive,John Manager,j.manager@company.com,2024-03-20,2027-03-20,1800.00,Exec team device
+Lenovo Laptop 001,AST-2024-007,Laptop,Lenovo,ThinkPad X1 Carbon,LN-TP-001,Under Repair,IT Workshop,IT,,,2023-09-10,2026-09-10,1400.00,Screen replacement in progress
+Ford Transit Van,AST-2024-008,Vehicle,Ford,Transit 2022,VIN-FT-2022-001,Available,Car Park Level 2,Operations,,,2022-07-01,2025-07-01,35000.00,Fleet vehicle - operations team
+Standing Desk 001,AST-2024-009,Furniture,Flexispot,E7 Pro,FLX-E7-001,Available,Office A - Zone 1,HR,,,2023-04-15,2026-04-15,680.00,
+Cisco Switch 001,AST-2024-010,Networking,Cisco,Catalyst 2960,CSC-SW-001,Available,Server Room,IT,,,2020-08-22,2025-08-22,2200.00,Core network switch

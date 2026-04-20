@@ -1,0 +1,341 @@
+HomeScreen As screen:
+    Fill: =RGBA(243, 242, 241, 1)
+    OnVisible: =Set(gblIsNewAsset, false)
+
+    Children:
+    - HomeHeaderRect As rectangle:
+        Fill: =RGBA(0, 90, 158, 1)
+        Height: =80
+        Width: =Parent.Width
+        X: =0
+        Y: =0
+
+    - HomeAppTitle As label:
+        Text: ="Asset Register"
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =24
+        X: =24
+        Y: =18
+        Width: =500
+        Height: =44
+
+    - HomeUserGreeting As label:
+        Text: ="Welcome, " & User().FullName
+        Color: =RGBA(200, 220, 255, 1)
+        Size: =12
+        X: =860
+        Y: =26
+        Width: =480
+        Height: =28
+        Align: =Align.Right
+
+    - HomeStatsBg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =88
+        Width: =Parent.Width - 48
+        X: =24
+        Y: =96
+        RadiusBottomLeft: =8
+        RadiusBottomRight: =8
+        RadiusTopLeft: =8
+        RadiusTopRight: =8
+
+    - HomeTotalCount As label:
+        Text: =Text(CountRows(Assets))
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(0, 90, 158, 1)
+        Size: =28
+        X: =144
+        Y: =106
+        Width: =100
+        Height: =40
+        Align: =Align.Center
+
+    - HomeTotalLabel As label:
+        Text: ="Total Assets"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =11
+        X: =104
+        Y: =148
+        Width: =180
+        Height: =24
+        Align: =Align.Center
+
+    - HomeAvailCount As label:
+        Text: =Text(CountRows(Filter(Assets, Status = "Available")))
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(16, 124, 16, 1)
+        Size: =28
+        X: =633
+        Y: =106
+        Width: =100
+        Height: =40
+        Align: =Align.Center
+
+    - HomeAvailLabel As label:
+        Text: ="Available"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =11
+        X: =593
+        Y: =148
+        Width: =180
+        Height: =24
+        Align: =Align.Center
+
+    - HomeCheckedOutCount As label:
+        Text: =Text(CountRows(Filter(Assets, Status = "Checked Out")))
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(234, 100, 0, 1)
+        Size: =28
+        X: =1122
+        Y: =106
+        Width: =100
+        Height: =40
+        Align: =Align.Center
+
+    - HomeCheckedOutLabel As label:
+        Text: ="Checked Out"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =11
+        X: =1082
+        Y: =148
+        Width: =180
+        Height: =24
+        Align: =Align.Center
+
+    - HomeCard1Bg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =210
+        Width: =647
+        X: =24
+        Y: =204
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+
+    - HomeCard1Icon As label:
+        Text: ="📋"
+        Size: =36
+        X: =44
+        Y: =224
+        Width: =60
+        Height: =50
+
+    - HomeCard1Title As label:
+        Text: ="All Assets"
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(50, 49, 48, 1)
+        Size: =18
+        X: =114
+        Y: =234
+        Width: =530
+        Height: =36
+
+    - HomeCard1Sub As label:
+        Text: ="Browse, search, filter and manage all registered assets"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =12
+        X: =114
+        Y: =274
+        Width: =530
+        Height: =44
+
+    - HomeCard1CountBadge As label:
+        Text: =Text(CountRows(Assets)) & " assets"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =374
+        Width: =120
+        Height: =24
+
+    - HomeCard1Btn As button:
+        Text: =""
+        OnSelect: =Navigate(AssetsScreen, ScreenTransition.Cover)
+        X: =24
+        Y: =204
+        Width: =647
+        Height: =210
+        Fill: =RGBA(0, 0, 0, 0)
+        HoverFill: =RGBA(0, 90, 158, 0.05)
+        PressedFill: =RGBA(0, 90, 158, 0.1)
+        BorderColor: =RGBA(0, 0, 0, 0)
+        HoverBorderColor: =RGBA(0, 90, 158, 0.5)
+
+    - HomeCard2Bg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =210
+        Width: =647
+        X: =695
+        Y: =204
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+
+    - HomeCard2Icon As label:
+        Text: ="📤"
+        Size: =36
+        X: =715
+        Y: =224
+        Width: =60
+        Height: =50
+
+    - HomeCard2Title As label:
+        Text: ="Check Out Asset"
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(50, 49, 48, 1)
+        Size: =18
+        X: =785
+        Y: =234
+        Width: =530
+        Height: =36
+
+    - HomeCard2Sub As label:
+        Text: ="Assign an asset to an employee and log the check-out"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =12
+        X: =785
+        Y: =274
+        Width: =530
+        Height: =44
+
+    - HomeCard2Btn As button:
+        Text: =""
+        OnSelect: =Navigate(CheckOutScreen, ScreenTransition.Cover)
+        X: =695
+        Y: =204
+        Width: =647
+        Height: =210
+        Fill: =RGBA(0, 0, 0, 0)
+        HoverFill: =RGBA(0, 90, 158, 0.05)
+        PressedFill: =RGBA(0, 90, 158, 0.1)
+        BorderColor: =RGBA(0, 0, 0, 0)
+        HoverBorderColor: =RGBA(0, 90, 158, 0.5)
+
+    - HomeCard3Bg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =210
+        Width: =647
+        X: =24
+        Y: =434
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+
+    - HomeCard3Icon As label:
+        Text: ="📥"
+        Size: =36
+        X: =44
+        Y: =454
+        Width: =60
+        Height: =50
+
+    - HomeCard3Title As label:
+        Text: ="Check In Asset"
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(50, 49, 48, 1)
+        Size: =18
+        X: =114
+        Y: =464
+        Width: =530
+        Height: =36
+
+    - HomeCard3Sub As label:
+        Text: ="Return a checked-out asset and update assignment status"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =12
+        X: =114
+        Y: =504
+        Width: =530
+        Height: =44
+
+    - HomeCard3Btn As button:
+        Text: =""
+        OnSelect: =Navigate(CheckInScreen, ScreenTransition.Cover)
+        X: =24
+        Y: =434
+        Width: =647
+        Height: =210
+        Fill: =RGBA(0, 0, 0, 0)
+        HoverFill: =RGBA(0, 90, 158, 0.05)
+        PressedFill: =RGBA(0, 90, 158, 0.1)
+        BorderColor: =RGBA(0, 0, 0, 0)
+        HoverBorderColor: =RGBA(0, 90, 158, 0.5)
+
+    - HomeCard4Bg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =210
+        Width: =647
+        X: =695
+        Y: =434
+        RadiusBottomLeft: =12
+        RadiusBottomRight: =12
+        RadiusTopLeft: =12
+        RadiusTopRight: =12
+
+    - HomeCard4Icon As label:
+        Text: ="👤"
+        Size: =36
+        X: =715
+        Y: =454
+        Width: =60
+        Height: =50
+
+    - HomeCard4Title As label:
+        Text: ="My Assets"
+        FontWeight: =FontWeight.Bold
+        Color: =RGBA(50, 49, 48, 1)
+        Size: =18
+        X: =785
+        Y: =464
+        Width: =530
+        Height: =36
+
+    - HomeCard4Sub As label:
+        Text: ="View all assets currently assigned to you"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =12
+        X: =785
+        Y: =504
+        Width: =530
+        Height: =44
+
+    - HomeCard4Btn As button:
+        Text: =""
+        OnSelect: |-
+            =Set(gblStatusFilter, "My Assets");
+            Navigate(AssetsScreen, ScreenTransition.Cover)
+        X: =695
+        Y: =434
+        Width: =647
+        Height: =210
+        Fill: =RGBA(0, 0, 0, 0)
+        HoverFill: =RGBA(0, 90, 158, 0.05)
+        PressedFill: =RGBA(0, 90, 158, 0.1)
+        BorderColor: =RGBA(0, 0, 0, 0)
+        HoverBorderColor: =RGBA(0, 90, 158, 0.5)
+
+    - HomeFooter As label:
+        Text: ="Asset Register  |  " & Text(Today(), "[$-en-US]yyyy")
+        Color: =RGBA(160, 160, 160, 1)
+        Size: =10
+        X: =0
+        Y: =Parent.Height - 28
+        Width: =Parent.Width
+        Height: =28
+        Align: =Align.Center

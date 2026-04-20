@@ -1,0 +1,391 @@
+CheckOutScreen As screen:
+    Fill: =RGBA(243, 242, 241, 1)
+    OnVisible: |-
+        =Set(gblCheckoutAsset, gblSelectedAsset);
+        Set(gblCheckoutStep, 1)
+
+    Children:
+    - CheckOutHeaderRect As rectangle:
+        Fill: =RGBA(0, 90, 158, 1)
+        Height: =60
+        Width: =Parent.Width
+        X: =0
+        Y: =0
+
+    - CheckOutBackBtn As button:
+        Text: ="← Back"
+        OnSelect: =Navigate(HomeScreen, ScreenTransition.UnCover)
+        X: =12
+        Y: =10
+        Width: =100
+        Height: =40
+        Fill: =RGBA(0, 0, 0, 0)
+        Color: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(255, 255, 255, 0.4)
+        HoverFill: =RGBA(255, 255, 255, 0.15)
+        PressedFill: =RGBA(255, 255, 255, 0.25)
+        HoverBorderColor: =RGBA(255, 255, 255, 0.6)
+        Size: =13
+
+    - CheckOutScreenTitle As label:
+        Text: ="Check Out Asset"
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =18
+        X: =124
+        Y: =14
+        Width: =700
+        Height: =32
+
+    - CheckOutFormBg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =Parent.Height - 80
+        Width: =Parent.Width - 48
+        X: =24
+        Y: =70
+
+    - CheckOutSection1Label As label:
+        Text: ="STEP 1 — SELECT ASSET"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =86
+        Width: =400
+        Height: =20
+
+    - CheckOutAssetSearchLbl As label:
+        Text: ="Search Available Assets"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =116
+        Width: =300
+        Height: =24
+
+    - CheckOutAssetSearchInput As textinput:
+        Default: =""
+        HintText: ="🔍  Type asset name, ID or serial..."
+        X: =44
+        Y: =142
+        Width: =600
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckOutAssetGallery As gallery:
+        Items: |-
+            =Sort(
+                Filter(
+                    Assets,
+                    Status = "Available",
+                    (IsBlank(CheckOutAssetSearchInput.Text) Or
+                        Title in CheckOutAssetSearchInput.Text Or
+                        AssetID in CheckOutAssetSearchInput.Text Or
+                        SerialNumber in CheckOutAssetSearchInput.Text)
+                ),
+                Title,
+                Ascending
+            )
+        Layout: =Layout.Vertical
+        TemplateSize: =56
+        TemplatePadding: =0
+        X: =44
+        Y: =190
+        Width: =660
+        Height: =300
+        ShowScrollbar: =true
+        BorderColor: =RGBA(200, 200, 200, 1)
+        BorderThickness: =1
+
+        Children:
+        - COGalleryRowBg As rectangle:
+            Fill: =If(ThisItem.ID = gblCheckoutAsset.ID, RGBA(230, 242, 255, 1), RGBA(255, 255, 255, 1))
+            Height: =54
+            Width: =Parent.Width
+            X: =0
+            Y: =1
+
+        - COGalleryAssetName As label:
+            Text: =ThisItem.Title
+            FontWeight: =FontWeight.Bold
+            Color: =RGBA(50, 49, 48, 1)
+            Size: =13
+            X: =12
+            Y: =8
+            Width: =400
+            Height: =24
+
+        - COGalleryAssetDetails As label:
+            Text: =ThisItem.AssetID & "  |  " & ThisItem.Category & "  |  " & ThisItem.Brand & " " & ThisItem.Model & "  |  " & ThisItem.CurrentLocation
+            Color: =RGBA(130, 130, 130, 1)
+            Size: =10
+            X: =12
+            Y: =34
+            Width: =500
+            Height: =18
+
+        - COGallerySelectBtn As button:
+            Text: =If(ThisItem.ID = gblCheckoutAsset.ID, "✓ Selected", "Select")
+            OnSelect: =Set(gblCheckoutAsset, ThisItem)
+            X: =Parent.Width - 100
+            Y: =12
+            Width: =88
+            Height: =30
+            Fill: =If(ThisItem.ID = gblCheckoutAsset.ID, RGBA(0, 90, 158, 1), RGBA(243, 242, 241, 1))
+            Color: =If(ThisItem.ID = gblCheckoutAsset.ID, RGBA(255, 255, 255, 1), RGBA(0, 90, 158, 1))
+            BorderColor: =RGBA(0, 90, 158, 1)
+            Size: =11
+
+    - CheckOutSelectedAssetInfo As label:
+        Text: |-
+            =If(
+                IsBlank(gblCheckoutAsset),
+                "No asset selected — please select from the list above",
+                "✓ Selected: " & gblCheckoutAsset.Title & " (" & gblCheckoutAsset.AssetID & ")"
+            )
+        Color: =If(IsBlank(gblCheckoutAsset), RGBA(150, 150, 150, 1), RGBA(16, 124, 16, 1))
+        FontWeight: =FontWeight.Bold
+        Size: =12
+        X: =44
+        Y: =500
+        Width: =660
+        Height: =28
+
+    - CheckOutDivider1 As rectangle:
+        Fill: =RGBA(210, 210, 210, 1)
+        Height: =1
+        Width: =Parent.Width - 88
+        X: =44
+        Y: =540
+
+    - CheckOutSection2Label As label:
+        Text: ="STEP 2 — ASSIGN TO EMPLOYEE"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =552
+        Width: =400
+        Height: =20
+
+    - CheckOutAssigneeLbl As label:
+        Text: ="Employee Name *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =582
+        Width: =200
+        Height: =24
+
+    - CheckOutAssigneeInput As textinput:
+        Default: =""
+        HintText: ="Full name of the employee"
+        X: =44
+        Y: =608
+        Width: =300
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckOutAssigneeEmailLbl As label:
+        Text: ="Employee Email *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =364
+        Y: =582
+        Width: =200
+        Height: =24
+
+    - CheckOutAssigneeEmailInput As textinput:
+        Default: =""
+        HintText: ="employee@company.com"
+        X: =364
+        Y: =608
+        Width: =300
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckOutDeptLbl As label:
+        Text: ="Department"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =684
+        Y: =582
+        Width: =200
+        Height: =24
+
+    - CheckOutDeptDropdown As combobox:
+        InputTextPlaceholder: ="Select department..."
+        Items: =Departments.Title
+        SelectMultiple: =false
+        X: =684
+        Y: =608
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - CheckOutDivider2 As rectangle:
+        Fill: =RGBA(210, 210, 210, 1)
+        Height: =1
+        Width: =Parent.Width - 88
+        X: =44
+        Y: =660
+
+    - CheckOutSection3Label As label:
+        Text: ="STEP 3 — CHECKOUT DETAILS"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =672
+        Width: =400
+        Height: =20
+
+    - CheckOutDateLbl As label:
+        Text: ="Check-Out Date *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =702
+        Width: =200
+        Height: =24
+
+    - CheckOutDatePicker As datepicker:
+        DefaultDate: =Today()
+        X: =44
+        Y: =728
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - CheckOutExpReturnLbl As label:
+        Text: ="Expected Return Date"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =304
+        Y: =702
+        Width: =200
+        Height: =24
+
+    - CheckOutExpReturnPicker As datepicker:
+        DefaultDate: =DateAdd(Today(), 30, TimeUnit.Days)
+        X: =304
+        Y: =728
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - CheckOutLocationLbl As label:
+        Text: ="Check-Out Location"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =564
+        Y: =702
+        Width: =200
+        Height: =24
+
+    - CheckOutLocationInput As textinput:
+        Default: =""
+        HintText: ="e.g. Head Office, Site B"
+        X: =564
+        Y: =728
+        Width: =280
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckOutConditionLbl As label:
+        Text: ="Condition at Checkout"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =864
+        Y: =702
+        Width: =200
+        Height: =24
+
+    - CheckOutConditionDropdown As combobox:
+        InputTextPlaceholder: ="Select condition..."
+        Items: =["Excellent","Good","Fair","Poor","Damaged"]
+        SelectMultiple: =false
+        X: =864
+        Y: =728
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - CheckOutNotesLbl As label:
+        Text: ="Notes"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =782
+        Width: =200
+        Height: =24
+
+    - CheckOutNotesInput As textinput:
+        Default: =""
+        HintText: ="Any special instructions or notes about this checkout..."
+        X: =44
+        Y: =808
+        Width: =Parent.Width - 440
+        Height: =60
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+        Mode: =TextMode.MultiLine
+
+    - CheckOutSubmitBtn As button:
+        Text: ="✓  Confirm Check Out"
+        OnSelect: |-
+            =If(
+                IsBlank(gblCheckoutAsset) Or
+                IsBlank(CheckOutAssigneeInput.Text) Or
+                IsBlank(CheckOutAssigneeEmailInput.Text),
+                Notify("Please select an asset and fill in all required fields.", NotificationType.Error),
+                Patch(
+                    AssetAssignments,
+                    Defaults(AssetAssignments),
+                    {
+                        Title: gblCheckoutAsset.AssetID & " - " & CheckOutAssigneeInput.Text & " - " & Text(CheckOutDatePicker.SelectedDate, "[$-en-US]dd mmm yyyy"),
+                        AssetTitle: gblCheckoutAsset.Title,
+                        AssetID: gblCheckoutAsset.AssetID,
+                        AssignedToName: CheckOutAssigneeInput.Text,
+                        AssignedToEmail: CheckOutAssigneeEmailInput.Text,
+                        AssignedBy: User().FullName,
+                        Department: CheckOutDeptDropdown.Selected.Value,
+                        CheckOutDate: CheckOutDatePicker.SelectedDate,
+                        ExpectedReturnDate: CheckOutExpReturnPicker.SelectedDate,
+                        CheckOutLocation: CheckOutLocationInput.Text,
+                        ConditionAtCheckout: CheckOutConditionDropdown.Selected.Value,
+                        AssignmentStatus: "Active",
+                        Notes: CheckOutNotesInput.Text
+                    }
+                );
+                Patch(
+                    Assets,
+                    LookUp(Assets, ID = gblCheckoutAsset.ID),
+                    {
+                        Status: "Checked Out",
+                        AssignedToName: CheckOutAssigneeInput.Text,
+                        AssignedToEmail: CheckOutAssigneeEmailInput.Text,
+                        CurrentLocation: CheckOutLocationInput.Text,
+                        LastCheckOutDate: CheckOutDatePicker.SelectedDate
+                    }
+                );
+                Notify("Asset checked out successfully!", NotificationType.Success);
+                Navigate(HomeScreen, ScreenTransition.UnCover)
+            )
+        X: =Parent.Width - 300
+        Y: =800
+        Width: =260
+        Height: =52
+        Fill: =RGBA(16, 124, 16, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(16, 124, 16, 1)
+        HoverFill: =RGBA(10, 100, 10, 1)
+        PressedFill: =RGBA(8, 80, 8, 1)
+        Size: =14

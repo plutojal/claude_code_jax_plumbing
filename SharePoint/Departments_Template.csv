@@ -1,0 +1,9 @@
+Title,DeptCode,Location,DeptEmail
+IT,IT,Server Room / Floor 2,it@company.com
+Finance,FIN,Floor 3,finance@company.com
+HR,HR,Floor 1,hr@company.com
+Operations,OPS,Ground Floor,operations@company.com
+Sales,SALES,Floor 2,sales@company.com
+Marketing,MKT,Floor 2,marketing@company.com
+Legal,LEGAL,Floor 4,legal@company.com
+Executive,EXEC,Floor 5,executive@company.com

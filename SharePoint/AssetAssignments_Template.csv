@@ -1,0 +1,4 @@
+Title,AssetTitle,AssetID,AssignedToName,AssignedToEmail,AssignedBy,Department,CheckOutDate,ExpectedReturnDate,ActualReturnDate,CheckOutLocation,CheckInLocation,ConditionAtCheckout,ConditionAtCheckin,AssignmentStatus,Notes
+AST-2024-003 - Jane Smith - 10 Feb 2024,Apple iPhone 001,AST-2024-003,Jane Smith,jane.smith@company.com,IT Admin,Sales,2024-02-10,2024-08-10,,Head Office,,,Active,Sales team mobile device
+AST-2024-006 - John Manager - 20 Mar 2024,Microsoft Surface,AST-2024-006,John Manager,j.manager@company.com,IT Admin,Executive,2024-03-20,2025-03-20,,Executive Floor,,,Active,Exec laptop replacement
+AST-2024-001 - Bob Jones - 01 Jan 2024,Dell Laptop 001,AST-2024-001,Bob Jones,bob.jones@company.com,IT Admin,Finance,2024-01-10,2024-03-10,2024-03-08,Head Office,IT Storage Room,Good,Good,Returned,Completed project

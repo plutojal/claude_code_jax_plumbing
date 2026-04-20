@@ -1,0 +1,461 @@
+AssetDetailScreen As screen:
+    Fill: =RGBA(243, 242, 241, 1)
+    OnVisible: |-
+        =If(
+            gblIsNewAsset,
+            Set(gblFormMode, FormMode.New),
+            Set(gblFormMode, FormMode.Edit)
+        )
+
+    Children:
+    - DetailHeaderRect As rectangle:
+        Fill: =RGBA(0, 90, 158, 1)
+        Height: =60
+        Width: =Parent.Width
+        X: =0
+        Y: =0
+
+    - DetailBackBtn As button:
+        Text: ="← Back"
+        OnSelect: =Navigate(AssetsScreen, ScreenTransition.UnCover)
+        X: =12
+        Y: =10
+        Width: =100
+        Height: =40
+        Fill: =RGBA(0, 0, 0, 0)
+        Color: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(255, 255, 255, 0.4)
+        HoverFill: =RGBA(255, 255, 255, 0.15)
+        PressedFill: =RGBA(255, 255, 255, 0.25)
+        HoverBorderColor: =RGBA(255, 255, 255, 0.6)
+        Size: =13
+
+    - DetailScreenTitle As label:
+        Text: =If(gblIsNewAsset, "Add New Asset", "Asset: " & gblSelectedAsset.Title)
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =18
+        X: =124
+        Y: =14
+        Width: =700
+        Height: =32
+
+    - DetailSaveBtn As button:
+        Text: =If(gblIsNewAsset, "💾 Save New Asset", "💾 Save Changes")
+        OnSelect: |-
+            =If(
+                gblIsNewAsset,
+                Patch(
+                    Assets,
+                    Defaults(Assets),
+                    {
+                        Title: DetailAssetNameInput.Text,
+                        AssetID: DetailAssetIDInput.Text,
+                        Category: DetailCategoryDropdown.Selected.Value,
+                        Brand: DetailBrandInput.Text,
+                        Model: DetailModelInput.Text,
+                        SerialNumber: DetailSerialInput.Text,
+                        Status: "Available",
+                        CurrentLocation: DetailLocationInput.Text,
+                        Department: DetailDeptDropdown.Selected.Value,
+                        PurchaseDate: DateValue(DetailPurchaseDateInput.Text),
+                        WarrantyExpiry: DateValue(DetailWarrantyInput.Text),
+                        PurchaseCost: Value(DetailCostInput.Text),
+                        Notes: DetailNotesInput.Text
+                    }
+                ),
+                Patch(
+                    Assets,
+                    LookUp(Assets, ID = gblSelectedAsset.ID),
+                    {
+                        Title: DetailAssetNameInput.Text,
+                        AssetID: DetailAssetIDInput.Text,
+                        Category: DetailCategoryDropdown.Selected.Value,
+                        Brand: DetailBrandInput.Text,
+                        Model: DetailModelInput.Text,
+                        SerialNumber: DetailSerialInput.Text,
+                        CurrentLocation: DetailLocationInput.Text,
+                        Department: DetailDeptDropdown.Selected.Value,
+                        PurchaseDate: DateValue(DetailPurchaseDateInput.Text),
+                        WarrantyExpiry: DateValue(DetailWarrantyInput.Text),
+                        PurchaseCost: Value(DetailCostInput.Text),
+                        Notes: DetailNotesInput.Text
+                    }
+                )
+            );
+            Navigate(AssetsScreen, ScreenTransition.UnCover)
+        X: =Parent.Width - 320
+        Y: =10
+        Width: =180
+        Height: =40
+        Fill: =RGBA(255, 255, 255, 1)
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(255, 255, 255, 1)
+        HoverFill: =RGBA(220, 235, 255, 1)
+        Size: =12
+
+    - DetailDeleteBtn As button:
+        Text: ="🗑 Delete"
+        OnSelect: |-
+            =If(
+                !gblIsNewAsset,
+                Remove(Assets, gblSelectedAsset)
+            );
+            Navigate(AssetsScreen, ScreenTransition.UnCover)
+        X: =Parent.Width - 128
+        Y: =10
+        Width: =116
+        Height: =40
+        Fill: =RGBA(196, 43, 28, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(196, 43, 28, 1)
+        HoverFill: =RGBA(160, 30, 20, 1)
+        Visible: =!gblIsNewAsset
+        Size: =12
+
+    - DetailFormBg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =Parent.Height - 80
+        Width: =Parent.Width - 48
+        X: =24
+        Y: =70
+
+    - DetailCol1Label As label:
+        Text: ="ASSET INFORMATION"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =86
+        Width: =300
+        Height: =20
+
+    - DetailAssetNameLbl As label:
+        Text: ="Asset Name *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =116
+        Width: =200
+        Height: =24
+
+    - DetailAssetNameInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.Title)
+        HintText: ="e.g. Dell Laptop 001"
+        X: =44
+        Y: =142
+        Width: =400
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailAssetIDLbl As label:
+        Text: ="Asset ID *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =464
+        Y: =116
+        Width: =200
+        Height: =24
+
+    - DetailAssetIDInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.AssetID)
+        HintText: ="e.g. AST-2024-001"
+        X: =464
+        Y: =142
+        Width: =300
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailCategoryLbl As label:
+        Text: ="Category *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =196
+        Width: =200
+        Height: =24
+
+    - DetailCategoryDropdown As combobox:
+        InputTextPlaceholder: ="Select category..."
+        Items: =["Laptop","Desktop","Monitor","Phone","Tablet","Printer","Scanner","Camera","Vehicle","Furniture","Server","Networking","Other"]
+        SelectMultiple: =false
+        DefaultSelectedItems: =Filter(["Laptop","Desktop","Monitor","Phone","Tablet","Printer","Scanner","Camera","Vehicle","Furniture","Server","Networking","Other"], Value = gblSelectedAsset.Category)
+        X: =44
+        Y: =222
+        Width: =300
+        Height: =36
+        Size: =13
+
+    - DetailBrandLbl As label:
+        Text: ="Brand"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =364
+        Y: =196
+        Width: =200
+        Height: =24
+
+    - DetailBrandInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.Brand)
+        HintText: ="e.g. Dell, HP, Apple"
+        X: =364
+        Y: =222
+        Width: =250
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailModelLbl As label:
+        Text: ="Model"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =634
+        Y: =196
+        Width: =200
+        Height: =24
+
+    - DetailModelInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.Model)
+        HintText: ="e.g. Latitude 5530"
+        X: =634
+        Y: =222
+        Width: =250
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailSerialLbl As label:
+        Text: ="Serial Number"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =276
+        Width: =200
+        Height: =24
+
+    - DetailSerialInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.SerialNumber)
+        HintText: ="Serial / Tag number"
+        X: =44
+        Y: =302
+        Width: =300
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailLocationLbl As label:
+        Text: ="Current Location"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =364
+        Y: =276
+        Width: =200
+        Height: =24
+
+    - DetailLocationInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.CurrentLocation)
+        HintText: ="e.g. Office A, Floor 2"
+        X: =364
+        Y: =302
+        Width: =300
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailDeptLbl As label:
+        Text: ="Department"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =684
+        Y: =276
+        Width: =200
+        Height: =24
+
+    - DetailDeptDropdown As combobox:
+        InputTextPlaceholder: ="Select department..."
+        Items: =Departments.Title
+        SelectMultiple: =false
+        X: =684
+        Y: =302
+        Width: =250
+        Height: =36
+        Size: =13
+
+    - DetailDivider1 As rectangle:
+        Fill: =RGBA(210, 210, 210, 1)
+        Height: =1
+        Width: =Parent.Width - 88
+        X: =44
+        Y: =358
+
+    - DetailCol2Label As label:
+        Text: ="PURCHASE & WARRANTY"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =370
+        Width: =300
+        Height: =20
+
+    - DetailPurchaseDateLbl As label:
+        Text: ="Purchase Date"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =400
+        Width: =200
+        Height: =24
+
+    - DetailPurchaseDateInput As datepicker:
+        DefaultDate: =If(gblIsNewAsset, Today(), DateValue(Text(gblSelectedAsset.PurchaseDate)))
+        X: =44
+        Y: =426
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - DetailWarrantyLbl As label:
+        Text: ="Warranty Expiry"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =304
+        Y: =400
+        Width: =200
+        Height: =24
+
+    - DetailWarrantyInput As datepicker:
+        DefaultDate: =If(gblIsNewAsset, Today(), DateValue(Text(gblSelectedAsset.WarrantyExpiry)))
+        X: =304
+        Y: =426
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - DetailCostLbl As label:
+        Text: ="Purchase Cost ($)"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =564
+        Y: =400
+        Width: =200
+        Height: =24
+
+    - DetailCostInput As textinput:
+        Default: =If(gblIsNewAsset, "", Text(gblSelectedAsset.PurchaseCost))
+        HintText: ="0.00"
+        X: =564
+        Y: =426
+        Width: =200
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - DetailStatusLbl As label:
+        Text: ="Status"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =784
+        Y: =400
+        Width: =200
+        Height: =24
+        Visible: =!gblIsNewAsset
+
+    - DetailStatusBadge As label:
+        Text: =gblSelectedAsset.Status
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =12
+        X: =784
+        Y: =426
+        Width: =150
+        Height: =36
+        Align: =Align.Center
+        Fill: |-
+            =Switch(
+                gblSelectedAsset.Status,
+                "Available", RGBA(16, 124, 16, 1),
+                "Checked Out", RGBA(234, 100, 0, 1),
+                "Under Repair", RGBA(0, 120, 212, 1),
+                "Retired", RGBA(100, 100, 100, 1),
+                "Lost", RGBA(196, 43, 28, 1),
+                RGBA(200, 200, 200, 1)
+            )
+        Visible: =!gblIsNewAsset
+
+    - DetailDivider2 As rectangle:
+        Fill: =RGBA(210, 210, 210, 1)
+        Height: =1
+        Width: =Parent.Width - 88
+        X: =44
+        Y: =480
+
+    - DetailNotesLbl As label:
+        Text: ="Notes"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =44
+        Y: =492
+        Width: =200
+        Height: =24
+
+    - DetailNotesInput As textinput:
+        Default: =If(gblIsNewAsset, "", gblSelectedAsset.Notes)
+        HintText: ="Additional notes about this asset..."
+        X: =44
+        Y: =518
+        Width: =Parent.Width - 128
+        Height: =80
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+        Mode: =TextMode.MultiLine
+
+    - DetailAssignedToSection As label:
+        Text: ="CURRENT ASSIGNMENT"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =616
+        Width: =300
+        Height: =20
+        Visible: =!gblIsNewAsset
+
+    - DetailAssignedToInfo As label:
+        Text: |-
+            =If(
+                IsBlank(gblSelectedAsset.AssignedToName),
+                "This asset is currently unassigned and available.",
+                "Assigned to: " & gblSelectedAsset.AssignedToName &
+                "  |  Since: " & Text(gblSelectedAsset.LastCheckOutDate, "[$-en-US]dd mmm yyyy")
+            )
+        Color: =If(IsBlank(gblSelectedAsset.AssignedToName), RGBA(16, 124, 16, 1), RGBA(234, 100, 0, 1))
+        Size: =12
+        X: =44
+        Y: =640
+        Width: =700
+        Height: =28
+        Visible: =!gblIsNewAsset
+
+    - DetailCheckOutBtn As button:
+        Text: ="📤 Check Out This Asset"
+        OnSelect: |-
+            =Set(gblSelectedAsset, gblSelectedAsset);
+            Navigate(CheckOutScreen, ScreenTransition.Cover)
+        X: =44
+        Y: =676
+        Width: =240
+        Height: =40
+        Fill: =RGBA(234, 100, 0, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(234, 100, 0, 1)
+        HoverFill: =RGBA(200, 80, 0, 1)
+        Size: =13
+        Visible: =!gblIsNewAsset And gblSelectedAsset.Status = "Available"

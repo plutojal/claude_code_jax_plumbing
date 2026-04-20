@@ -1,0 +1,274 @@
+AssetsScreen As screen:
+    Fill: =RGBA(243, 242, 241, 1)
+    OnVisible: |-
+        =If(
+            gblStatusFilter = "My Assets",
+            Set(gblAssetsFilter, Filter(Assets, AssignedToEmail = User().Email)),
+            If(
+                gblStatusFilter = "All",
+                Set(gblAssetsFilter, Assets),
+                Set(gblAssetsFilter, Filter(Assets, Status = gblStatusFilter))
+            )
+        );
+        Set(gblAssetsSearch, "")
+
+    Children:
+    - AssetsHeaderRect As rectangle:
+        Fill: =RGBA(0, 90, 158, 1)
+        Height: =60
+        Width: =Parent.Width
+        X: =0
+        Y: =0
+
+    - AssetsBackBtn As button:
+        Text: ="← Back"
+        OnSelect: =Navigate(HomeScreen, ScreenTransition.UnCover)
+        X: =12
+        Y: =10
+        Width: =100
+        Height: =40
+        Fill: =RGBA(0, 0, 0, 0)
+        Color: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(255, 255, 255, 0.4)
+        HoverFill: =RGBA(255, 255, 255, 0.15)
+        PressedFill: =RGBA(255, 255, 255, 0.25)
+        HoverBorderColor: =RGBA(255, 255, 255, 0.6)
+        Size: =13
+
+    - AssetsScreenTitle As label:
+        Text: =If(gblStatusFilter = "My Assets", "My Assets", "All Assets")
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =18
+        X: =124
+        Y: =14
+        Width: =600
+        Height: =32
+
+    - AssetsAddBtn As button:
+        Text: ="+ Add Asset"
+        OnSelect: |-
+            =Set(gblSelectedAsset, Blank());
+            Set(gblIsNewAsset, true);
+            Navigate(AssetDetailScreen, ScreenTransition.Cover)
+        X: =Parent.Width - 160
+        Y: =10
+        Width: =148
+        Height: =40
+        Fill: =RGBA(255, 255, 255, 1)
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(255, 255, 255, 1)
+        HoverFill: =RGBA(220, 235, 255, 1)
+        PressedFill: =RGBA(200, 220, 255, 1)
+        Size: =13
+
+    - AssetsToolbarBg As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =52
+        Width: =Parent.Width - 48
+        X: =24
+        Y: =72
+
+    - AssetsSearchInput As textinput:
+        Default: =""
+        HintText: ="🔍  Search by name, ID, serial number..."
+        OnChange: =Set(gblAssetsSearch, Self.Text)
+        X: =36
+        Y: =82
+        Width: =700
+        Height: =32
+        BorderColor: =RGBA(200, 200, 200, 1)
+        BorderThickness: =1
+        Size: =12
+
+    - AssetsCategoryFilter As combobox:
+        InputTextPlaceholder: ="Filter by Category"
+        Items: =Distinct(Assets, Category)
+        SelectMultiple: =false
+        X: =756
+        Y: =82
+        Width: =200
+        Height: =32
+        Size: =12
+
+    - AssetsStatusFilter As combobox:
+        InputTextPlaceholder: ="Filter by Status"
+        Items: =["All","Available","Checked Out","Under Repair","Retired","Lost"]
+        SelectMultiple: =false
+        X: =972
+        Y: =82
+        Width: =200
+        Height: =32
+        Size: =12
+
+    - AssetsClearFiltersBtn As button:
+        Text: ="Clear"
+        OnSelect: |-
+            =Set(gblStatusFilter, "All");
+            Set(gblAssetsSearch, "");
+            Reset(AssetsSearchInput);
+            Reset(AssetsCategoryFilter);
+            Reset(AssetsStatusFilter)
+        X: =1186
+        Y: =82
+        Width: =70
+        Height: =32
+        Fill: =RGBA(243, 242, 241, 1)
+        Color: =RGBA(0, 90, 158, 1)
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =12
+
+    - AssetsCountLabel As label:
+        Text: =Text(CountRows(AssetsGallery.AllItems)) & " asset(s) found"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =11
+        X: =24
+        Y: =132
+        Width: =400
+        Height: =24
+
+    - AssetsGallery As gallery:
+        Items: |-
+            =Sort(
+                Filter(
+                    Assets,
+                    (IsBlank(gblAssetsSearch) Or
+                        Title in gblAssetsSearch Or
+                        AssetID in gblAssetsSearch Or
+                        SerialNumber in gblAssetsSearch),
+                    (IsBlank(AssetsCategoryFilter.Selected) Or
+                        Category = AssetsCategoryFilter.Selected.Value),
+                    (AssetsStatusFilter.Selected.Value = "All" Or
+                        IsBlank(AssetsStatusFilter.Selected) Or
+                        Status = AssetsStatusFilter.Selected.Value),
+                    (gblStatusFilter <> "My Assets" Or
+                        AssignedToEmail = User().Email)
+                ),
+                Title,
+                Ascending
+            )
+        Layout: =Layout.Vertical
+        TemplateSize: =80
+        TemplatePadding: =0
+        X: =0
+        Y: =160
+        Width: =Parent.Width
+        Height: =Parent.Height - 160
+        ShowScrollbar: =true
+
+        Children:
+        - GalleryRowBg As rectangle:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =78
+            Width: =Parent.Width - 48
+            X: =24
+            Y: =1
+            RadiusBottomLeft: =6
+            RadiusBottomRight: =6
+            RadiusTopLeft: =6
+            RadiusTopRight: =6
+
+        - GalleryStatusDot As rectangle:
+            Fill: |-
+                =Switch(
+                    ThisItem.Status,
+                    "Available", RGBA(16, 124, 16, 1),
+                    "Checked Out", RGBA(234, 100, 0, 1),
+                    "Under Repair", RGBA(0, 120, 212, 1),
+                    "Retired", RGBA(100, 100, 100, 1),
+                    "Lost", RGBA(196, 43, 28, 1),
+                    RGBA(200, 200, 200, 1)
+                )
+            Height: =78
+            Width: =6
+            X: =24
+            Y: =1
+            RadiusBottomLeft: =6
+            RadiusTopLeft: =6
+
+        - GalleryAssetName As label:
+            Text: =ThisItem.Title
+            FontWeight: =FontWeight.Bold
+            Color: =RGBA(50, 49, 48, 1)
+            Size: =14
+            X: =48
+            Y: =10
+            Width: =500
+            Height: =28
+
+        - GalleryAssetID As label:
+            Text: ="ID: " & ThisItem.AssetID & "  |  " & ThisItem.Category & "  |  " & ThisItem.Brand & " " & ThisItem.Model
+            Color: =RGBA(130, 130, 130, 1)
+            Size: =11
+            X: =48
+            Y: =40
+            Width: =500
+            Height: =22
+
+        - GalleryStatusBadge As label:
+            Text: =ThisItem.Status
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =10
+            X: =Parent.Width - 250
+            Y: =18
+            Width: =120
+            Height: =24
+            Fill: |-
+                =Switch(
+                    ThisItem.Status,
+                    "Available", RGBA(16, 124, 16, 1),
+                    "Checked Out", RGBA(234, 100, 0, 1),
+                    "Under Repair", RGBA(0, 120, 212, 1),
+                    "Retired", RGBA(100, 100, 100, 1),
+                    "Lost", RGBA(196, 43, 28, 1),
+                    RGBA(200, 200, 200, 1)
+                )
+            Align: =Align.Center
+
+        - GalleryAssignedTo As label:
+            Text: =If(IsBlank(ThisItem.AssignedToName), "— Unassigned —", "👤 " & ThisItem.AssignedToName)
+            Color: =RGBA(100, 100, 100, 1)
+            Size: =11
+            X: =Parent.Width - 380
+            Y: =44
+            Width: =260
+            Height: =22
+
+        - GalleryLocation As label:
+            Text: =If(IsBlank(ThisItem.CurrentLocation), "", "📍 " & ThisItem.CurrentLocation)
+            Color: =RGBA(130, 130, 130, 1)
+            Size: =11
+            X: =Parent.Width - 130
+            Y: =44
+            Width: =100
+            Height: =22
+
+        - GalleryRowBtn As button:
+            Text: =""
+            OnSelect: |-
+                =Set(gblSelectedAsset, ThisItem);
+                Set(gblIsNewAsset, false);
+                Navigate(AssetDetailScreen, ScreenTransition.Cover)
+            X: =24
+            Y: =1
+            Width: =Parent.Width - 48
+            Height: =78
+            Fill: =RGBA(0, 0, 0, 0)
+            HoverFill: =RGBA(0, 90, 158, 0.04)
+            PressedFill: =RGBA(0, 90, 158, 0.08)
+            BorderColor: =RGBA(0, 0, 0, 0)
+
+    - AssetsNoResultsLabel As label:
+        Text: ="No assets found. Try adjusting your search or filters."
+        Color: =RGBA(150, 150, 150, 1)
+        Size: =14
+        X: =0
+        Y: =300
+        Width: =Parent.Width
+        Height: =40
+        Align: =Align.Center
+        Visible: =CountRows(AssetsGallery.AllItems) = 0

@@ -1,0 +1,31 @@
+{
+  "CustomTheme": {
+    "name": "AssetRegisterTheme",
+    "properties": {
+      "palette": {
+        "themePrimary": "#005A9E",
+        "themeLighterAlt": "#EFF6FC",
+        "themeLighter": "#DEECF9",
+        "themeLight": "#C7E0F4",
+        "themeTertiary": "#71AFE5",
+        "themeSecondary": "#2B88D8",
+        "themeDarkAlt": "#106EBE",
+        "themeDark": "#005A9E",
+        "themeDarker": "#004578",
+        "neutralLighterAlt": "#F8F8F8",
+        "neutralLighter": "#F4F4F4",
+        "neutralLight": "#EAEAEA",
+        "neutralQuaternaryAlt": "#DADADA",
+        "neutralQuaternary": "#D0D0D0",
+        "neutralTertiaryAlt": "#C8C8C8",
+        "neutralTertiary": "#C2C2C2",
+        "neutralSecondary": "#858585",
+        "neutralPrimaryAlt": "#4B4B4B",
+        "neutralPrimary": "#323130",
+        "neutralDark": "#212121",
+        "black": "#1C1C1C",
+        "white": "#FFFFFF"
+      }
+    }
+  }
+}

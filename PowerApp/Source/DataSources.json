@@ -1,0 +1,35 @@
+[
+  {
+    "CustomProperties": [],
+    "DatasetName": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Description": "Master list of all company assets",
+    "DisplayName": "Assets",
+    "IsReadOnly": false,
+    "Name": "Assets",
+    "ServiceUri": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Type": "SharePoint",
+    "TableName": "Assets"
+  },
+  {
+    "CustomProperties": [],
+    "DatasetName": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Description": "Log of all asset check-out and check-in events",
+    "DisplayName": "AssetAssignments",
+    "IsReadOnly": false,
+    "Name": "AssetAssignments",
+    "ServiceUri": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Type": "SharePoint",
+    "TableName": "AssetAssignments"
+  },
+  {
+    "CustomProperties": [],
+    "DatasetName": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Description": "Department lookup list",
+    "DisplayName": "Departments",
+    "IsReadOnly": true,
+    "Name": "Departments",
+    "ServiceUri": "https://YOURCOMPANY.sharepoint.com/sites/AssetRegister",
+    "Type": "SharePoint",
+    "TableName": "Departments"
+  }
+]

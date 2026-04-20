@@ -1,0 +1,14 @@
+App As appinfo:
+    BackEnabled: =false
+    OnStart: |-
+        =Set(
+            gblCurrentUser,
+            {
+                DisplayName: User().FullName,
+                Email: User().Email
+            }
+        );
+        Set(gblSelectedAsset, Blank());
+        Set(gblSelectedAssignment, Blank());
+        Set(gblIsNewAsset, false);
+        Set(gblStatusFilter, "All")

@@ -1,0 +1,362 @@
+CheckInScreen As screen:
+    Fill: =RGBA(243, 242, 241, 1)
+    OnVisible: =Set(gblSelectedAssignment, Blank())
+
+    Children:
+    - CheckInHeaderRect As rectangle:
+        Fill: =RGBA(0, 90, 158, 1)
+        Height: =60
+        Width: =Parent.Width
+        X: =0
+        Y: =0
+
+    - CheckInBackBtn As button:
+        Text: ="← Back"
+        OnSelect: =Navigate(HomeScreen, ScreenTransition.UnCover)
+        X: =12
+        Y: =10
+        Width: =100
+        Height: =40
+        Fill: =RGBA(0, 0, 0, 0)
+        Color: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(255, 255, 255, 0.4)
+        HoverFill: =RGBA(255, 255, 255, 0.15)
+        PressedFill: =RGBA(255, 255, 255, 0.25)
+        HoverBorderColor: =RGBA(255, 255, 255, 0.6)
+        Size: =13
+
+    - CheckInScreenTitle As label:
+        Text: ="Check In Asset"
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =18
+        X: =124
+        Y: =14
+        Width: =700
+        Height: =32
+
+    - CheckInLeftPanel As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =Parent.Height - 80
+        Width: =700
+        X: =24
+        Y: =70
+
+    - CheckInSection1Label As label:
+        Text: ="ACTIVE CHECKOUTS — SELECT TO CHECK IN"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =44
+        Y: =86
+        Width: =660
+        Height: =20
+
+    - CheckInSearchInput As textinput:
+        Default: =""
+        HintText: ="🔍  Search by asset name, ID or employee..."
+        X: =44
+        Y: =116
+        Width: =660
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckInActiveCount As label:
+        Text: =Text(CountRows(Filter(AssetAssignments, AssignmentStatus = "Active"))) & " active checkout(s)"
+        Color: =RGBA(100, 100, 100, 1)
+        Size: =11
+        X: =44
+        Y: =162
+        Width: =660
+        Height: =24
+
+    - CheckInAssignmentGallery As gallery:
+        Items: |-
+            =Sort(
+                Filter(
+                    AssetAssignments,
+                    AssignmentStatus = "Active",
+                    (IsBlank(CheckInSearchInput.Text) Or
+                        AssetTitle in CheckInSearchInput.Text Or
+                        AssetID in CheckInSearchInput.Text Or
+                        AssignedToName in CheckInSearchInput.Text)
+                ),
+                CheckOutDate,
+                Descending
+            )
+        Layout: =Layout.Vertical
+        TemplateSize: =90
+        TemplatePadding: =0
+        X: =44
+        Y: =192
+        Width: =664
+        Height: =Parent.Height - 270
+        ShowScrollbar: =true
+        BorderColor: =RGBA(200, 200, 200, 1)
+        BorderThickness: =1
+
+        Children:
+        - CIGalleryRowBg As rectangle:
+            Fill: =If(ThisItem.ID = gblSelectedAssignment.ID, RGBA(230, 242, 255, 1), RGBA(255, 255, 255, 1))
+            BorderColor: =If(ThisItem.ID = gblSelectedAssignment.ID, RGBA(0, 90, 158, 1), RGBA(230, 230, 230, 1))
+            BorderThickness: =If(ThisItem.ID = gblSelectedAssignment.ID, 2, 1)
+            Height: =88
+            Width: =Parent.Width
+            X: =0
+            Y: =1
+
+        - CIGalleryAssetName As label:
+            Text: =ThisItem.AssetTitle
+            FontWeight: =FontWeight.Bold
+            Color: =RGBA(50, 49, 48, 1)
+            Size: =14
+            X: =12
+            Y: =8
+            Width: =380
+            Height: =26
+
+        - CIGalleryAssetID As label:
+            Text: ="ID: " & ThisItem.AssetID
+            Color: =RGBA(130, 130, 130, 1)
+            Size: =11
+            X: =12
+            Y: =36
+            Width: =180
+            Height: =20
+
+        - CIGalleryAssignee As label:
+            Text: ="👤 " & ThisItem.AssignedToName
+            Color: =RGBA(80, 80, 80, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            X: =12
+            Y: =58
+            Width: =240
+            Height: =22
+
+        - CIGalleryDates As label:
+            Text: |-
+                ="Out: " & Text(ThisItem.CheckOutDate, "[$-en-US]dd mmm yyyy") &
+                "  |  Due: " & Text(ThisItem.ExpectedReturnDate, "[$-en-US]dd mmm yyyy")
+            Color: =If(
+                ThisItem.ExpectedReturnDate < Today(),
+                RGBA(196, 43, 28, 1),
+                RGBA(100, 100, 100, 1)
+            )
+            Size: =10
+            X: =260
+            Y: =60
+            Width: =300
+            Height: =20
+
+        - CIGalleryOverdueBadge As label:
+            Text: ="OVERDUE"
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =9
+            X: =Parent.Width - 90
+            Y: =12
+            Width: =78
+            Height: =20
+            Fill: =RGBA(196, 43, 28, 1)
+            Align: =Align.Center
+            Visible: =ThisItem.ExpectedReturnDate < Today()
+
+        - CIGallerySelectBtn As button:
+            Text: =If(ThisItem.ID = gblSelectedAssignment.ID, "✓ Selected", "Select")
+            OnSelect: =Set(gblSelectedAssignment, ThisItem)
+            X: =Parent.Width - 90
+            Y: =If(ThisItem.ExpectedReturnDate < Today(), 36, 24)
+            Width: =78
+            Height: =32
+            Fill: =If(ThisItem.ID = gblSelectedAssignment.ID, RGBA(0, 90, 158, 1), RGBA(243, 242, 241, 1))
+            Color: =If(ThisItem.ID = gblSelectedAssignment.ID, RGBA(255, 255, 255, 1), RGBA(0, 90, 158, 1))
+            BorderColor: =RGBA(0, 90, 158, 1)
+            Size: =11
+
+    - CheckInNoActiveLabel As label:
+        Text: ="No active checkouts found."
+        Color: =RGBA(150, 150, 150, 1)
+        Size: =14
+        X: =44
+        Y: =400
+        Width: =660
+        Height: =30
+        Align: =Align.Center
+        Visible: =CountRows(Filter(AssetAssignments, AssignmentStatus = "Active")) = 0
+
+    - CheckInRightPanel As rectangle:
+        Fill: =RGBA(255, 255, 255, 1)
+        BorderColor: =RGBA(210, 210, 210, 1)
+        BorderThickness: =1
+        Height: =Parent.Height - 80
+        Width: =Parent.Width - 772
+        X: =748
+        Y: =70
+
+    - CheckInSection2Label As label:
+        Text: ="CHECK IN DETAILS"
+        Color: =RGBA(0, 90, 158, 1)
+        FontWeight: =FontWeight.Bold
+        Size: =11
+        X: =768
+        Y: =86
+        Width: =400
+        Height: =20
+
+    - CheckInSelectedInfo As label:
+        Text: |-
+            =If(
+                IsBlank(gblSelectedAssignment),
+                "← Select an assignment from the list to check in",
+                "Checking in: " & gblSelectedAssignment.AssetTitle & Chr(10) &
+                "From: " & gblSelectedAssignment.AssignedToName
+            )
+        Color: =If(IsBlank(gblSelectedAssignment), RGBA(150, 150, 150, 1), RGBA(50, 49, 48, 1))
+        FontWeight: =FontWeight.Semibold
+        Size: =13
+        X: =768
+        Y: =116
+        Width: =Parent.Width - 820
+        Height: =60
+
+    - CheckInReturnDateLbl As label:
+        Text: ="Actual Return Date *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =768
+        Y: =190
+        Width: =240
+        Height: =24
+
+    - CheckInReturnDatePicker As datepicker:
+        DefaultDate: =Today()
+        X: =768
+        Y: =216
+        Width: =240
+        Height: =36
+        Size: =13
+
+    - CheckInReturnLocationLbl As label:
+        Text: ="Return Location"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =768
+        Y: =270
+        Width: =240
+        Height: =24
+
+    - CheckInReturnLocationInput As textinput:
+        Default: =""
+        HintText: ="Storage room / Office location"
+        X: =768
+        Y: =296
+        Width: =Parent.Width - 820
+        Height: =36
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+
+    - CheckInConditionLbl As label:
+        Text: ="Condition at Return *"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =768
+        Y: =350
+        Width: =240
+        Height: =24
+
+    - CheckInConditionDropdown As combobox:
+        InputTextPlaceholder: ="Select condition..."
+        Items: =["Excellent","Good","Fair","Poor","Damaged"]
+        SelectMultiple: =false
+        X: =768
+        Y: =376
+        Width: =Parent.Width - 820
+        Height: =36
+        Size: =13
+
+    - CheckInNewStatusLbl As label:
+        Text: ="New Asset Status"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =768
+        Y: =430
+        Width: =240
+        Height: =24
+
+    - CheckInNewStatusDropdown As combobox:
+        InputTextPlaceholder: ="Select new status..."
+        Items: =["Available","Under Repair","Retired"]
+        SelectMultiple: =false
+        X: =768
+        Y: =456
+        Width: =Parent.Width - 820
+        Height: =36
+        Size: =13
+
+    - CheckInNotesLbl As label:
+        Text: ="Return Notes"
+        Color: =RGBA(80, 80, 80, 1)
+        Size: =12
+        X: =768
+        Y: =510
+        Width: =240
+        Height: =24
+
+    - CheckInNotesInput As textinput:
+        Default: =""
+        HintText: ="Notes about the return, any damage or issues..."
+        X: =768
+        Y: =536
+        Width: =Parent.Width - 820
+        Height: =80
+        BorderColor: =RGBA(200, 200, 200, 1)
+        Size: =13
+        Mode: =TextMode.MultiLine
+
+    - CheckInConfirmBtn As button:
+        Text: ="✓  Confirm Check In"
+        OnSelect: |-
+            =If(
+                IsBlank(gblSelectedAssignment) Or IsBlank(CheckInConditionDropdown.Selected) Or IsBlank(CheckInNewStatusDropdown.Selected),
+                Notify("Please select an assignment and fill in all required fields.", NotificationType.Error),
+                Patch(
+                    AssetAssignments,
+                    LookUp(AssetAssignments, ID = gblSelectedAssignment.ID),
+                    {
+                        ActualReturnDate: CheckInReturnDatePicker.SelectedDate,
+                        CheckInLocation: CheckInReturnLocationInput.Text,
+                        ConditionAtCheckin: CheckInConditionDropdown.Selected.Value,
+                        AssignmentStatus: "Returned",
+                        Notes: gblSelectedAssignment.Notes & If(IsBlank(CheckInNotesInput.Text), "", Chr(10) & "Return note: " & CheckInNotesInput.Text)
+                    }
+                );
+                Patch(
+                    Assets,
+                    LookUp(Assets, AssetID = gblSelectedAssignment.AssetID),
+                    {
+                        Status: CheckInNewStatusDropdown.Selected.Value,
+                        AssignedToName: "",
+                        AssignedToEmail: "",
+                        CurrentLocation: If(IsBlank(CheckInReturnLocationInput.Text), LookUp(Assets, AssetID = gblSelectedAssignment.AssetID).CurrentLocation, CheckInReturnLocationInput.Text)
+                    }
+                );
+                Notify("Asset checked in successfully!", NotificationType.Success);
+                Set(gblSelectedAssignment, Blank());
+                Navigate(HomeScreen, ScreenTransition.UnCover)
+            )
+        X: =768
+        Y: =640
+        Width: =Parent.Width - 820
+        Height: =52
+        Fill: =RGBA(0, 90, 158, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        FontWeight: =FontWeight.Bold
+        BorderColor: =RGBA(0, 90, 158, 1)
+        HoverFill: =RGBA(0, 60, 110, 1)
+        PressedFill: =RGBA(0, 40, 80, 1)
+        Size: =14
+        Disabled: =IsBlank(gblSelectedAssignment)
