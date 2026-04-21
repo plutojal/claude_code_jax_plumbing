@@ -130,7 +130,7 @@ CheckInScreen As screen:
         - CIGalleryAssignee As label:
             Text: ="👤 " & ThisItem.AssignedToName
             Color: =RGBA(80, 80, 80, 1)
-            FontWeight: =FontWeight.Semibold
+            FontWeight: =FontWeight.Bold
             Size: =12
             X: =12
             Y: =58
@@ -216,7 +216,7 @@ CheckInScreen As screen:
                 "From: " & gblSelectedAssignment.AssignedToName
             )
         Color: =If(IsBlank(gblSelectedAssignment), RGBA(150, 150, 150, 1), RGBA(50, 49, 48, 1))
-        FontWeight: =FontWeight.Semibold
+        FontWeight: =FontWeight.Bold
         Size: =13
         X: =768
         Y: =116

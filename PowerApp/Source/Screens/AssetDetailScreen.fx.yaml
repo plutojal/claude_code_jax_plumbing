@@ -58,8 +58,8 @@ AssetDetailScreen As screen:
                         Status: "Available",
                         CurrentLocation: DetailLocationInput.Text,
                         Department: DetailDeptDropdown.Selected.Value,
-                        PurchaseDate: DateValue(DetailPurchaseDateInput.Text),
-                        WarrantyExpiry: DateValue(DetailWarrantyInput.Text),
+                        PurchaseDate: DetailPurchaseDateInput.SelectedDate,
+                        WarrantyExpiry: DetailWarrantyInput.SelectedDate,
                         PurchaseCost: Value(DetailCostInput.Text),
                         Notes: DetailNotesInput.Text
                     }
@@ -76,8 +76,8 @@ AssetDetailScreen As screen:
                         SerialNumber: DetailSerialInput.Text,
                         CurrentLocation: DetailLocationInput.Text,
                         Department: DetailDeptDropdown.Selected.Value,
-                        PurchaseDate: DateValue(DetailPurchaseDateInput.Text),
-                        WarrantyExpiry: DateValue(DetailWarrantyInput.Text),
+                        PurchaseDate: DetailPurchaseDateInput.SelectedDate,
+                        WarrantyExpiry: DetailWarrantyInput.SelectedDate,
                         PurchaseCost: Value(DetailCostInput.Text),
                         Notes: DetailNotesInput.Text
                     }
@@ -314,7 +314,7 @@ AssetDetailScreen As screen:
         Height: =24
 
     - DetailPurchaseDateInput As datepicker:
-        DefaultDate: =If(gblIsNewAsset, Today(), DateValue(Text(gblSelectedAsset.PurchaseDate)))
+        DefaultDate: =If(gblIsNewAsset, Today(), gblSelectedAsset.PurchaseDate)
         X: =44
         Y: =426
         Width: =240
@@ -331,7 +331,7 @@ AssetDetailScreen As screen:
         Height: =24
 
     - DetailWarrantyInput As datepicker:
-        DefaultDate: =If(gblIsNewAsset, Today(), DateValue(Text(gblSelectedAsset.WarrantyExpiry)))
+        DefaultDate: =If(gblIsNewAsset, Today(), gblSelectedAsset.WarrantyExpiry)
         X: =304
         Y: =426
         Width: =240
